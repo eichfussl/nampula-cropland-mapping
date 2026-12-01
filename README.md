@@ -26,7 +26,7 @@ This repository provides the modular Google Earth Engine (GEE), Python, and R wo
 
 The workflow covers the three core processing and modeling stages shown in `docs/Fig2_workflow.png`:
 
-1. **Preprocessing (`01_gee_preprocessing/`)**: Monthly Sentinel-1 SAR backscatter metrics (`VH`/`VV` mean & stdDev), cloud- and shadow-masked Sentinel-2 spectral-temporal metrics (STMs) + `formaTrend` NDVI features, multi-sensor feature export, and AlphaEarth Foundations (AEF) annual embedding export in Google Earth Engine.
+1. **Preprocessing (`01_gee_preprocessing/`)**: Monthly Sentinel-1 SAR backscatter metrics (`VH`/`VV` mean & stdDev), cloud- and shadow-masked Sentinel-2 spectral-temporal metrics (STMs) + `formaTrend` NDVI features, PlanetScope-to-Sentinel-2 co-registration and seasonal STMs, multi-sensor feature export, and AlphaEarth Foundations (AEF) annual embedding export in Google Earth Engine.
 2. **Classification & Benchmarking (`02_classification_and_benchmarking/`)**: GEE Random Forest 10 m classification and 3-class probability export, GEE RF feature importance, GEE AEF RF baseline, and the local classifier benchmark and hyperparameter sensitivity suite comparing **Random Forest (RF)**, **RBF-SVM**, **LightGBM**, **1D-CNN**, and **Temporal Transformer** under three-way stratified data partitioning.
 3. **Postprocessing & Validation (`03_postprocessing_and_validation/`)**: Per-class ROC/PR probability thresholding (`17.9%` / `17.0%`) and HAND/DEM filtering, design-based area-adjusted accuracy & area estimation via R `mapac` (Stehman, 2014; Olofsson et al., 2014), and 500 m cropland fraction distribution mapping.
 
@@ -59,6 +59,7 @@ Representative demonstration subsets (`n = 800` training points = `100` per clas
 │   ├── README.md
 │   ├── 00_s1_monthly_metrics.py
 │   ├── 01_s2_cloudmask_and_stms.py
+│   ├── 01b_ps_coregistration_and_stms.py
 │   ├── 02_export_multisensor_samples.py
 │   └── 03_export_aef_embeddings.py
 ├── 02_classification_and_benchmarking/
