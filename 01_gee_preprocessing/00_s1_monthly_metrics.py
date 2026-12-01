@@ -32,6 +32,7 @@ def _load_config():
 
 cfg = _load_config()
 
+# Note: GEE ee.Filter.date end dates are exclusive (preserved verbatim for exact asset parity)
 MONTHLY_WINDOWS = [
     ("2020-10-01", "2020-10-31"),
     ("2020-11-01", "2020-11-30"),

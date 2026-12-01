@@ -1,6 +1,6 @@
 # R Package Dependencies (tested on R >= 4.2)
 # Install CRAN packages via:
-#   install.packages(c("terra", "sf", "ggplot2", "patchwork", "ggspatial", "osmdata", "mapac", "gt", "pROC", "ROCR", "caret", "dplyr"))
+#   install.packages(c("terra", "sf", "ggplot2", "patchwork", "ggspatial", "osmdata", "mapac", "gt", "ROCR", "caret"))
 
 terra>=1.7
 sf>=1.0
@@ -10,7 +10,5 @@ ggspatial>=1.1
 osmdata>=0.2
 mapac>=0.12
 gt>=0.9
-pROC>=1.18
 ROCR>=1.0
 caret>=6.0
-dplyr>=1.1

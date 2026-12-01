@@ -77,7 +77,11 @@ Representative demonstration subsets (`n = 800` training points = `100` per clas
 
 ## Quick Start
 
-### 1. Environment Setup
+### 1. Environment & Runtime Expectations
+
+- **Python**: `>= 3.10` (tested on Python `3.13`)
+- **R**: `>= 4.2` (packages listed in `R_requirements.txt`)
+- **Benchmark Runtime (CPU)**: `--fast-demo` on the `800`-row Zenodo demonstration subset completes in ~2 minutes; a full 20-configuration CV sensitivity + 100-epoch DL training run takes ~15–30 minutes on CPU (faster with CUDA).
 
 ```bash
 python -m venv .venv
@@ -86,14 +90,12 @@ pip install -r requirements.txt
 cp config.example.py config.py
 ```
 
-For Stage 3 R scripts (tested on R >= 4.2), install the packages listed in `R_requirements.txt`.
-
 ### 2. Run Classifier Benchmark on Downloaded Zenodo Subset
 
 Extract the Zenodo archive directly into the repository root (`./`, providing `./data/features/`, `./data/reference/`, `./maps/`, and `./results/`) and run:
 
 ```bash
-# Rapid end-to-end verification (~20 s):
+# Rapid end-to-end verification (~2 min on CPU):
 python 02_classification_and_benchmarking/03_classifier_benchmark_and_tuning.py \
   --data-dir ./data/features \
   --out-dir ./results_demo \
@@ -110,6 +112,29 @@ python 02_classification_and_benchmarking/03_classifier_benchmark_and_tuning.py 
 ```bash
 Rscript 03_postprocessing_and_validation/02_design_based_area_accuracy_mapac.R
 Rscript 03_postprocessing_and_validation/03_cropland_distribution_maps.R
+```
+
+*Note*: Running `02_design_based_area_accuracy_mapac.R` on the `800`-point Zenodo demonstration subset produces demonstration accuracy estimates with wider standard errors than the full `1,878`-point assessment reported in Table 1 (`88.4% ± 0.8%`).
+
+## How to Cite
+
+If you use this code or derived products in academic work, please cite the manuscript and companion Zenodo archive:
+
+```bibtex
+@article{eichfuss2026nampula,
+  title   = {Unpacking Smallholder Rainfed and Floodplain Cropland in sub-Saharan African Drylands: A Multi-Sensor Mapping Approach},
+  author  = {Eichfuss, Lennart and Lisboa, S{\'a} Nogueira and Hostert, Patrick and Meyfroidt, Patrick and Rufin, Philippe},
+  journal = {Science of Remote Sensing},
+  year    = {2026}
+}
+
+@dataset{eichfuss2026zenodo,
+  title  = {Dataset, 10 m Cropland Map, Fraction Rasters, and Benchmark Results for: Unpacking Smallholder Rainfed and Floodplain Cropland in sub-Saharan African Drylands: A Multi-Sensor Mapping Approach},
+  author = {Eichfuss, Lennart and Lisboa, S{\'a} Nogueira and Hostert, Patrick and Meyfroidt, Patrick and Rufin, Philippe},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24724348},
+  url    = {https://doi.org/10.5281/zenodo.24724348}
+}
 ```
 
 ## External Data Sources & Citations

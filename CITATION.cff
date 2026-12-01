@@ -2,23 +2,31 @@ cff-version: 1.2.0
 title: "Unpacking Smallholder Rainfed and Floodplain Cropland in sub-Saharan African Drylands: A Multi-Sensor Mapping Approach"
 message: "If you use this code, please cite both the manuscript and the companion Zenodo data repository."
 type: software
+version: "1.0.0"
+date-released: "2026-01-01"
+abstract: "Reproducible Google Earth Engine, Python, and R workflow for mapping smallholder floodplain and rainfed cropland across Nampula Province, northern Mozambique (2020-2021) using Sentinel-1, Sentinel-2, co-registered PlanetScope NICFI mosaics, AlphaEarth Foundations embeddings, multi-classifier benchmarking, probability/topo-hydrologic postprocessing, and design-based area-adjusted accuracy assessment."
 authors:
   - family-names: Eichfuss
     given-names: Lennart
+    affiliation: "Humboldt-Universität zu Berlin"
   - family-names: Lisboa
     given-names: Sá Nogueira
+    affiliation: "Universidade Eduardo Mondlane"
   - family-names: Hostert
     given-names: Patrick
+    affiliation: "Humboldt-Universität zu Berlin"
   - family-names: Meyfroidt
     given-names: Patrick
+    affiliation: "Catholic University of Louvain / F.R.S.-FNRS"
   - family-names: Rufin
     given-names: Philippe
+    affiliation: "Freie Universität Berlin / Catholic University of Louvain / Humboldt-Universität zu Berlin"
 license: MIT
 repository-code: "https://github.com/eichfussl/nampula-cropland-mapping"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24724348"
-    description: "Companion Zenodo data, derived cropland fraction maps, and benchmark results archive."
+    description: "Companion Zenodo data, 10 m cropland map, derived fraction maps, and benchmark results archive."
 keywords:
   - floodplain cropland
   - rainfed cropland
@@ -35,13 +43,18 @@ preferred-citation:
   authors:
     - family-names: Eichfuss
       given-names: Lennart
+      affiliation: "Humboldt-Universität zu Berlin"
     - family-names: Lisboa
       given-names: Sá Nogueira
+      affiliation: "Universidade Eduardo Mondlane"
     - family-names: Hostert
       given-names: Patrick
+      affiliation: "Humboldt-Universität zu Berlin"
     - family-names: Meyfroidt
       given-names: Patrick
+      affiliation: "Catholic University of Louvain / F.R.S.-FNRS"
     - family-names: Rufin
       given-names: Philippe
+      affiliation: "Freie Universität Berlin / Catholic University of Louvain / Humboldt-Universität zu Berlin"
   journal: "Science of Remote Sensing"
   year: 2026

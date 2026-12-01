@@ -12,9 +12,10 @@ Workflow:
    compute scaled NDVI (`x 10,000`, int16), estimate spatial displacement relative
    to the Sentinel-2 NIR median reference (`maxOffset=100, stiffness=5`), and warp
    all PlanetScope bands via `.displace()`.
-3. Compute seasonal Spectral-Temporal Metrics (`mean, median, p25, p75, stdDev`) for
-   each 4-month window (`T1_OctJan`, `T2_FebMay`, `T3_JunSep`) and optional annual
-   NDVI `formaTrend` metrics across 2020-10-01 to 2021-09-30.
+3. Compute seasonal Spectral-Temporal Metrics (`mean, median, p10, p25, p75, p90, stdDev`)
+   across `blue, green, red, nir, NDVI` (35 bands per 4-month window across
+   `T1_OctJan`, `T2_FebMay`, `T3_JunSep` = 105 bands) plus 4 optional annual NDVI
+   `formaTrend` metrics (109 PlanetScope bands total) across 2020-10-01 to 2021-10-01.
 """
 
 import argparse
@@ -44,9 +45,9 @@ def _load_config():
 cfg = _load_config()
 
 SEASONS = [
-    ("ps1", "T1_OctJan", "2020-10-01", "2021-01-31"),
-    ("ps2", "T2_FebMay", "2021-02-01", "2021-05-31"),
-    ("ps3", "T3_JunSep", "2021-06-01", "2021-09-30"),
+    ("ps1", "T1_OctJan", "2020-10-01", "2021-02-01"),
+    ("ps2", "T2_FebMay", "2021-02-01", "2021-06-01"),
+    ("ps3", "T3_JunSep", "2021-06-01", "2021-10-01"),
 ]
 
 
@@ -102,7 +103,7 @@ def coregister_ps_to_s2(
         .select(["B", "G", "R", "N"], ["blue", "green", "red", "nir"])
         .map(
             lambda img: img.addBands(
-                img.normalizedDifference(["nir", "red"]).multiply(10000).toInt16().rename("ndvi")
+                img.normalizedDifference(["nir", "red"]).multiply(10000).toInt16().rename("NDVI")
             )
         )
     )
@@ -124,13 +125,13 @@ def coregister_ps_to_s2(
 
 
 def compute_ps_seasonal_stms(ps_col: ee.ImageCollection) -> ee.Image:
-    """Compute seasonal mean, median, p25/p75, and stdDev metrics across PS bands."""
-    bands = ["blue", "green", "red", "nir", "ndvi"]
+    """Compute seasonal mean, median, p10/p25/p75/p90, and stdDev across PS bands (35/season)."""
+    bands = ["blue", "green", "red", "nir", "NDVI"]
     sel = ps_col.select(bands)
     return ee.Image.cat([
         sel.reduce(ee.Reducer.mean()),
         sel.reduce(ee.Reducer.median()),
-        sel.reduce(ee.Reducer.percentile([25, 75])),
+        sel.reduce(ee.Reducer.percentile([10, 25, 75, 90])),
         sel.reduce(ee.Reducer.stdDev()),
     ]).toInt16()
 
@@ -138,7 +139,7 @@ def compute_ps_seasonal_stms(ps_col: ee.ImageCollection) -> ee.Image:
 def compute_ps_ndvi_forma_trend(
     aoi: ee.Geometry,
     start_date: str = "2020-10-01",
-    end_date: str = "2021-09-30",
+    end_date: str = "2021-10-01",
     region_key: str = "africa",
 ) -> ee.Image:
     """Compute annual PlanetScope NDVI formaTrend slopes/statistics."""

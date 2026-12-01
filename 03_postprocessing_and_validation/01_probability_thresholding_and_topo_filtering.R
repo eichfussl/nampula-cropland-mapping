@@ -3,7 +3,6 @@
 
 library(terra)
 library(sf)
-library(pROC)
 library(ROCR)
 library(caret)
 
