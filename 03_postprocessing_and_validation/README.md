@@ -13,8 +13,10 @@ Following 10 m classification and class-probability extraction, map postprocessi
 3. **Cropland Fraction Distribution Mapping (`03_cropland_distribution_maps.R`)**:
    - Aggregates 10 m predictions into 500 m and 1 km fractional cover maps (`frac_fc`, `frac_rc`, `frac_nc`) and generates dual-panel province distribution maps (`rainfed >= 0.50`, `floodplain >= 0.15`, optional OpenStreetMap overlays, and inset site markers `A`–`F`).
 
-## Scripts
+## Scripts & Demo Execution
+
+Install CRAN dependencies and `mapac` (via HU Berlin GitLab) as documented in `../R_requirements.txt`:
 
 - `01_probability_thresholding_and_topo_filtering.R`
-- `02_design_based_area_accuracy_mapac.R`
-- `03_cropland_distribution_maps.R`
+- `02_design_based_area_accuracy_mapac.R` (set `NAMPULA_CM_HTML=results_demo/cm.html` to save an HTML confusion matrix table)
+- `03_cropland_distribution_maps.R` (set `NAMPULA_SKIP_OSM=true` for fast offline rendering without querying OpenStreetMap Overpass)

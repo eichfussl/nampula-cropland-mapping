@@ -46,6 +46,21 @@ result <- aa_stratified(
   N_h = n_h_ordered
 )
 
-print(result)
-cm_table <- aa_confusion_matrix_gtable(result)
-print(cm_table)
+cat("=== Area-Adjusted Overall Accuracy & SE ===\n")
+print(result$accuracy)
+cat("\n=== Per-Class Producer's / User's / F1 Accuracy ===\n")
+print(result$stats)
+cat("\n=== Error-Adjusted Area Proportions ===\n")
+print(result$area)
+
+cm_out_html <- Sys.getenv("NAMPULA_CM_HTML", unset = "")
+if (nzchar(cm_out_html) || interactive()) {
+  cm_table <- aa_confusion_matrix_gtable(result)
+  if (nzchar(cm_out_html)) {
+    dir.create(dirname(cm_out_html), recursive = TRUE, showWarnings = FALSE)
+    gt::gtsave(cm_table, filename = cm_out_html)
+    message("Saved confusion matrix table to: ", cm_out_html)
+  } else {
+    print(cm_table)
+  }
+}

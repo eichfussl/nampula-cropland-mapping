@@ -1,14 +1,21 @@
-# R Package Dependencies (tested on R >= 4.2)
-# Install CRAN packages via:
-#   install.packages(c("terra", "sf", "ggplot2", "patchwork", "ggspatial", "osmdata", "mapac", "gt", "ROCR", "caret"))
+# R Package Dependencies (tested on R >= 4.2 / 4.5)
+#
+# 1. Install CRAN packages:
+#    install.packages(c("terra", "sf", "ggplot2", "patchwork", "ggspatial", "osmdata", "gt", "ROCR", "caret", "remotes"))
+#
+# 2. Install `mapac` from HU Berlin GitLab (not hosted on CRAN):
+#    remotes::install_git("https://scm.cms.hu-berlin.de/pflugmad/mapac.git")
 
+# CRAN packages
 terra>=1.7
 sf>=1.0
 ggplot2>=3.4
 patchwork>=1.1
 ggspatial>=1.1
 osmdata>=0.2
-mapac>=0.12
 gt>=0.9
 ROCR>=1.0
 caret>=6.0
+
+# Non-CRAN GitLab package: https://scm.cms.hu-berlin.de/pflugmad/mapac.git
+mapac>=0.12

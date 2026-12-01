@@ -46,13 +46,16 @@ Representative demonstration subsets (`n = 800` training points = `100` per clas
 
 ```text
 .
-├── README.md
+├── .github/workflows/ci.yml
+├── .gitattributes
+├── .gitignore
+├── CHANGELOG.md
 ├── CITATION.cff
 ├── LICENSE
-├── .gitignore
-├── requirements.txt
 ├── R_requirements.txt
+├── README.md
 ├── config.example.py
+├── requirements.txt
 ├── docs/
 │   └── Fig2_workflow.png
 ├── 01_gee_preprocessing/
@@ -80,7 +83,7 @@ Representative demonstration subsets (`n = 800` training points = `100` per clas
 ### 1. Environment & Runtime Expectations
 
 - **Python**: `>= 3.10` (tested on Python `3.13`)
-- **R**: `>= 4.2` (packages listed in `R_requirements.txt`)
+- **R**: `>= 4.2` (packages listed in `R_requirements.txt`, including `mapac` from HU Berlin GitLab)
 - **Benchmark Runtime (CPU)**: `--fast-demo` on the `800`-row Zenodo demonstration subset completes in ~2 minutes; a full 20-configuration CV sensitivity + 100-epoch DL training run takes ~15–30 minutes on CPU (faster with CUDA).
 
 ```bash
@@ -92,7 +95,7 @@ cp config.example.py config.py
 
 ### 2. Run Classifier Benchmark on Downloaded Zenodo Subset
 
-Extract the Zenodo archive directly into the repository root (`./`, providing `./data/features/`, `./data/reference/`, `./maps/`, and `./results/`) and run:
+Download the Zenodo archive and copy its `data/`, `maps/`, and `results/` folders into the repository root (`./`, keeping this repository's `README.md` and `LICENSE`), then run:
 
 ```bash
 # Rapid end-to-end verification (~2 min on CPU):
@@ -111,10 +114,10 @@ python 02_classification_and_benchmarking/03_classifier_benchmark_and_tuning.py 
 
 ```bash
 Rscript 03_postprocessing_and_validation/02_design_based_area_accuracy_mapac.R
-Rscript 03_postprocessing_and_validation/03_cropland_distribution_maps.R
+NAMPULA_SKIP_OSM=true Rscript 03_postprocessing_and_validation/03_cropland_distribution_maps.R
 ```
 
-*Note*: Running `02_design_based_area_accuracy_mapac.R` on the `800`-point Zenodo demonstration subset produces demonstration accuracy estimates with wider standard errors than the full `1,878`-point assessment reported in Table 1 (`88.4% ± 0.8%`).
+*Note*: Running `02_design_based_area_accuracy_mapac.R` on the `800`-point Zenodo demonstration subset produces demonstration accuracy estimates with wider standard errors than the full `1,878`-point assessment reported in Table 1 (`88.4% ± 0.8%`). Omit `NAMPULA_SKIP_OSM=true` to include live OpenStreetMap highway, railway, and city overlays.
 
 ## How to Cite
 

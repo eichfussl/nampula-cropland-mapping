@@ -8,8 +8,9 @@ library(ggspatial)
 library(sf)
 library(osmdata)
 
-options(osmdata.timeout = 5000)
+options(osmdata.timeout = 60)
 
+skip_osm <- tolower(Sys.getenv("NAMPULA_SKIP_OSM", unset = "false")) %in% c("1", "true", "yes")
 raster_path <- Sys.getenv("NAMPULA_FRACTION_TIF", unset = "maps/nampula_cropland_fraction_500m_2021.tif")
 boundary_path <- Sys.getenv("NAMPULA_BOUNDARY_PATH", unset = "data/reference/nampula_province_boundary.geojson")
 locations_path <- Sys.getenv("NAMPULA_LOCATIONS_PATH", unset = "data/reference/example_zoom_locations.gpkg")
@@ -36,7 +37,7 @@ bbox_raw <- as.vector(st_bbox(st_transform(region_shp, 4326)))
 
 fetch_and_clip <- function(key, value, type = "lines") {
   tryCatch({
-    dat_osm <- opq(bbox = bbox_raw, timeout = 5000) |>
+    dat_osm <- opq(bbox = bbox_raw, timeout = 60) |>
       add_osm_feature(key = key, value = value) |>
       osmdata_sf()
 
@@ -56,15 +57,22 @@ fetch_and_clip <- function(key, value, type = "lines") {
   })
 }
 
-highways <- fetch_and_clip("highway", "primary")
-railways <- fetch_and_clip("railway", "rail")
-cities <- fetch_and_clip("place", c("city", "town"), type = "points")
-if (!is.null(cities)) {
-  cities <- cities[!is.na(cities$name) & cities$name != "", ]
-  if (nrow(cities) == 0) cities <- NULL
+highways <- NULL
+railways <- NULL
+cities <- NULL
+if (!skip_osm) {
+  highways <- fetch_and_clip("highway", "primary")
+  railways <- fetch_and_clip("railway", "rail")
+  cities <- fetch_and_clip("place", c("city", "town"), type = "points")
+  if (!is.null(cities)) {
+    cities <- cities[!is.na(cities$name) & cities$name != "", ]
+    if (nrow(cities) == 0) cities <- NULL
+  }
+  if (!is.null(highways) && nrow(highways) == 0) highways <- NULL
+  if (!is.null(railways) && nrow(railways) == 0) railways <- NULL
+} else {
+  message("NAMPULA_SKIP_OSM=true: skipping live OpenStreetMap Overpass queries.")
 }
-if (!is.null(highways) && nrow(highways) == 0) highways <- NULL
-if (!is.null(railways) && nrow(railways) == 0) railways <- NULL
 
 # Dynamic OSM legend spec so override.aes never fails if any OSM layer is NULL
 osm_specs <- list()

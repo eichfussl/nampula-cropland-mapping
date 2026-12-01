@@ -18,7 +18,7 @@ Scripts in this directory cover GEE Random Forest 10 m classification, probabili
 ## Usage
 
 ```bash
-# Quick end-to-end verification on the Zenodo 800-row subset (~20 s):
+# Quick end-to-end verification on the Zenodo 800-row subset (~2 min on CPU):
 python 02_classification_and_benchmarking/03_classifier_benchmark_and_tuning.py \
   --data-dir ./data/features \
   --out-dir ./results \
