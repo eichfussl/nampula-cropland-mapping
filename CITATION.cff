@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+title: "Unpacking Smallholder Rainfed and Floodplain Cropland in sub-Saharan African Drylands: A Multi-Sensor Mapping Approach"
+message: "If you use this code, please cite both the manuscript and the companion Zenodo data repository."
+type: software
+authors:
+  - family-names: Eichfuss
+    given-names: Lennart
+  - family-names: Lisboa
+    given-names: Sá Nogueira
+  - family-names: Hostert
+    given-names: Patrick
+  - family-names: Meyfroidt
+    given-names: Patrick
+  - family-names: Rufin
+    given-names: Philippe
+license: MIT
+repository-code: "https://github.com/eichfussl/nampula-cropland-mapping"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24724348"
+    description: "Companion Zenodo data, derived cropland fraction maps, and benchmark results archive."
+keywords:
+  - floodplain cropland
+  - rainfed cropland
+  - Mozambique
+  - Sentinel-1
+  - Sentinel-2
+  - AlphaEarth Foundations
+  - Google Earth Engine
+  - random forest
+  - deep learning
+preferred-citation:
+  type: article
+  title: "Unpacking Smallholder Rainfed and Floodplain Cropland in sub-Saharan African Drylands: A Multi-Sensor Mapping Approach"
+  authors:
+    - family-names: Eichfuss
+      given-names: Lennart
+    - family-names: Lisboa
+      given-names: Sá Nogueira
+    - family-names: Hostert
+      given-names: Patrick
+    - family-names: Meyfroidt
+      given-names: Patrick
+    - family-names: Rufin
+      given-names: Philippe
+  journal: "Science of Remote Sensing"
+  year: 2026

@@ -1,0 +1,32 @@
+# Local secrets and machine-specific configuration
+config.py
+.env
+credentials.json
+*service-account*.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# Downloaded Zenodo datasets, large rasters, and generated outputs
+data/
+maps/*.tif
+maps/*.tiff
+results/
+figures/*.png
+figures/*.svg
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
